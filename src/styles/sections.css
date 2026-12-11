@@ -2,23 +2,32 @@
 .hero { position: relative; min-height: calc(100svh - var(--nav-h)); padding-top: clamp(16px, 3vw, 40px); overflow: hidden; isolation: isolate; }
 /* the blur fades into the next section instead of stopping on a hard line */
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 140px; z-index: -1; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
-/* the original blur: -right-28 top-20 w-[95%] h-full -rotate-3, purple-700 → pink-700 → yellow-400, blur-3xl, 75% */
-.blob { position: absolute; z-index: -1; right: -7rem; top: 5rem; width: 95%; height: 100%; border-radius: 999px; background: var(--blob); filter: blur(64px); opacity: .75; rotate: -3deg; pointer-events: none; }
+/* softer blur: lilac → orchid → coral → warm apricot, with a cool lilac glow behind the copy */
+.blob { position: absolute; z-index: -1; right: -6rem; top: 4rem; width: 92%; height: 100%; border-radius: 999px; background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 32%, #f472b6 55%, #fb923c 82%, #fde68a 100%); filter: blur(80px); opacity: .55; rotate: -3deg; pointer-events: none; }
+.hero::before { content: ""; position: absolute; z-index: -1; left: -10%; top: -10%; width: 55%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgba(196, 181, 253, .55), transparent); pointer-events: none; }
 .blob.two { left: -5rem; right: auto; top: 30%; width: 85%; height: 50%; background: var(--blob-2); rotate: 5deg; opacity: .28; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; padding-bottom: clamp(48px, 6vw, 96px); }
-.hero-copy { display: flex; flex-direction: column; margin-top: -16px; }
-.hero-copy h1 { font-size: 3rem; line-height: 1; margin: 2rem 0 4px; text-align: left; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.88fr); gap: clamp(32px, 4vw, 56px); align-items: center; padding-bottom: clamp(48px, 6vw, 96px); }
+.hero-copy { display: flex; flex-direction: column; gap: 18px; font-family: "Hanken Grotesk Variable", var(--body); padding-block: 24px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin: 0; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .7); backdrop-filter: blur(8px); font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: #3b2f6b; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #d946ef; box-shadow: 0 0 0 4px rgba(217, 70, 239, .2); }
+.hero-copy h1 { font-family: "Fraunces Variable", Georgia, serif; font-weight: 600; font-variation-settings: "opsz" 144, "SOFT" 50; font-size: clamp(2.6rem, 3.6vw, 3.5rem); line-height: 1; letter-spacing: -.025em; color: #1d1d44; margin: 0; text-align: left; text-wrap: balance; }
+.hero-copy h1 em { font-style: italic; font-weight: 500; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; color: #6d28d9; }
 .dot-r { color: #ef4444; }
-.dot-y { color: #fde047; }
+.dot-y { color: #eab308; }
+.dot-p { color: #f472b6; }
 .dot-w { color: #fff; }
-.hero-copy .lede { color: #374151; font-size: 18px; line-height: 1.55; text-align: justify; margin: 0 0 1.25rem; }
-.journey { display: flex; flex-direction: column; }
-.journey h3 { font-size: 20px; color: #111827; margin: 0 0 8px; text-align: left; }
-.journey input { padding: 12px; margin-bottom: 16px; border-radius: 24px; border: 1px solid #d1d5db; background: #fff; font: inherit; }
-.journey input:focus { outline: none; box-shadow: 0 0 0 2px #6366f1; }
-.signin { padding: 8px 16px; min-height: 44px; border: 0; border-radius: 6px; color: #fff; font: 500 1rem var(--body); cursor: pointer; background: var(--grad-btn); transition: background .3s; }
+.hero-copy .lede { color: #3f3f63; font-size: 1.0625rem; line-height: 1.6; text-align: left; max-width: 38ch; margin: 0; }
+.journey { display: flex; flex-direction: column; gap: 10px; max-width: 400px; padding: 18px 20px; border-radius: 20px; background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .8); backdrop-filter: blur(14px); box-shadow: 0 20px 50px -24px rgba(29, 29, 68, .35); }
+.journey h3 { font-family: "Hanken Grotesk Variable", var(--body); font-size: 1rem; font-weight: 700; color: #1d1d44; margin: 0 0 2px; text-align: left; }
+.journey input { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #ddd6fe; background: #fff; font: 400 .98rem "Hanken Grotesk Variable", var(--body); color: #1d1d44; }
+.journey input::placeholder { color: #8a87a8; }
+.journey input:focus { outline: none; border-color: transparent; box-shadow: 0 0 0 2px #7c3aed; }
+.signin { min-height: 44px; padding: 0 20px; margin-top: 4px; border: 0; border-radius: 999px; color: #fff; font: 600 1rem "Hanken Grotesk Variable", var(--body); cursor: pointer; background: var(--grad-btn); transition: background .3s, transform .2s; }
 .signin:hover { background: var(--grad-btn-hi); }
-.signin:focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+.signin:active { transform: scale(.98); }
+.signin:focus-visible { outline: 2px solid #7c3aed; outline-offset: 3px; }
+.journey .fine { margin: 2px 0 0; font-size: .88rem; color: #5a5a82; text-align: center; }
+.journey .fine a { color: #6d28d9; font-weight: 600; }
 /* bento: grid-cols-4, gap-3, rows h-40; each card has its own tilt, scale and hover */
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 160px; gap: 12px; margin-top: 20px; padding: 0 8px; }
 .tile { margin: 0; border: 4px solid var(--b); border-radius: 6px; overflow: hidden; background: #d1d5db; transform: rotate(var(--r)) scale(var(--s)); transition: transform .5s cubic-bezier(.4, 0, .2, 1); position: relative; }
@@ -35,12 +44,12 @@
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .bento { order: -1; grid-auto-rows: clamp(84px, 22vw, 150px); gap: 8px; margin-top: 8px; }
-  .hero-copy { margin-top: 0; align-items: center; text-align: center; }
-  .hero-copy h1 { font-size: clamp(2rem, 9vw, 2.6rem); text-align: center; margin-top: 0; }
-  .hero-copy .lede { text-align: center; color: #1f2937; }
-  .journey { width: 100%; max-width: 420px; }
+  .hero-copy { align-items: center; text-align: center; padding-block: 0; }
+  .hero-eyebrow { align-self: center; }
+  .hero-copy h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); text-align: center; }
+  .hero-copy .lede { text-align: center; }
+  .journey { width: 100%; max-width: 420px; box-sizing: border-box; }
   .journey h3 { text-align: center; }
-  .signin { align-self: center; padding-inline: 32px; }
 }
 @media (max-width: 520px) { .tile { border-width: 3px; } }
 @media (max-width: 860px) {

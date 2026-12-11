@@ -1,3 +1,6 @@
+import "@fontsource-variable/fraunces/full-italic.css";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/hanken-grotesk";
 /* The original hero from `main`, ported from Tailwind to the redesign's plain CSS:
    copy and the "Start Your Journey" sign-in on the left (1/3), a tilted bento of photo
    cards with coloured borders on the right (2/3), all on the purple → pink → yellow blur.
@@ -19,15 +22,17 @@ export default function Hero() {
       <div className="blob" aria-hidden="true" />
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1>Timeless Skin<span className="dot-r">.</span> Lush Hair<span className="dot-y">.</span> Beautifully You<span className="dot-w">.</span></h1>
-          <p className="lede">Transform your skincare and hair care routine with advanced solutions for anti-aging, acne, dark spots, and hair growth. Because your confidence deserves the best care</p>
+          <p className="hero-eyebrow"><span className="pulse" aria-hidden="true" />Dermatology-backed skin &amp; hair care</p>
+          <h1>Timeless skin<span className="dot-r">.</span><br />Lush hair<span className="dot-y">.</span><br /><em>Beautifully you</em><span className="dot-p">.</span></h1>
+          <p className="lede">Custom formulas for acne, dark spots, fine lines and hair growth, made for you by a dermatology provider and delivered to your door.</p>
           <form className="journey" onSubmit={(e) => e.preventDefault()}>
-            <h3>Start Your Journey</h3>
+            <h3>Start your journey</h3>
             <label className="sr-only" htmlFor="heroUser">Username</label>
-            <input id="heroUser" type="text" autoComplete="username" placeholder="Enter your username" />
+            <input id="heroUser" type="text" autoComplete="username" placeholder="Username" />
             <label className="sr-only" htmlFor="heroPass">Password</label>
-            <input id="heroPass" type="password" autoComplete="current-password" placeholder="Enter your password" />
-            <button className="signin" type="submit">Sign In</button>
+            <input id="heroPass" type="password" autoComplete="current-password" placeholder="Password" />
+            <button className="signin" type="submit">Sign in</button>
+            <p className="fine">New here? <a href="#routine">Take the 2-minute skin quiz</a></p>
           </form>
         </div>
         <div className="bento" aria-label="Curology members and products">
